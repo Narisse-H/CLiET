@@ -54,6 +54,18 @@ public partial class MainWindow : Window
 	{
 		SelectDownloadTitle.Text = "Forge/Fabric & Mods";
 	}
+    private void SelectAllVersion(object sender, RoutedEventArgs e)
+    {
+        //
+    }
+	private void SelectReleaseVersion(object sender, RoutedEventArgs e)
+	{
+		//
+	}
+	private void SelectSnapshotVersion(object sender, RoutedEventArgs e)
+	{
+		//
+	}
 	private void LoginWindow(object sender, RoutedEventArgs e)
     {
         var login_window = new Login
