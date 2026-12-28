@@ -6,9 +6,12 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
+
                 <ResourceDictionary Source="/design/style/Button/SmallButton.xaml"/>
                 <ResourceDictionary Source="/design/style/Icon/Icon.xaml"/>
                 <ResourceDictionary Source="/design/style/Button/FunctionsButton.xaml"/>
+                <ResourceDictionary Source="/design/style/Icon/GrassBox.xaml"/>
+
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

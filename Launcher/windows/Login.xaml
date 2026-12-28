@@ -70,7 +70,7 @@
         </Grid>
 
         <Border Grid.RowSpan="2"
-                BorderBrush="#8036D399"
+                BorderBrush="#A5B4C2"
                 BorderThickness="1"
                 CornerRadius="17"
                 IsHitTestVisible="False"

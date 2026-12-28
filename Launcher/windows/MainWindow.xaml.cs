@@ -28,9 +28,33 @@ public partial class MainWindow : Window
 
     private void OptionsWindow(object sender, RoutedEventArgs e)
     {
-        MessageBox.Show("OptionsWindow clicked!");
+        HomePageDisplay.Visibility = Visibility.Collapsed;
+		DownloadPageDisplay.Visibility = Visibility.Collapsed;
+	}
+    private void HomeWindow(object sender, RoutedEventArgs e)
+    {
+        HomePageDisplay.Visibility = Visibility.Visible;
+        DownloadPageDisplay.Visibility = Visibility.Collapsed;
     }
-    private void LoginWindow(object sender, RoutedEventArgs e)
+    private void DownloadWindow(object sender, RoutedEventArgs e)
+    {
+        HomePageDisplay.Visibility = Visibility.Collapsed;
+        DownloadPageDisplay.Visibility = Visibility.Visible;
+    }
+    private void DownloadMinecraftPage(object sender, RoutedEventArgs e)
+    {
+        SelectDownloadTitle.Text = "Minecraft Java Edition";
+		//MessageBox.Show("MinecraftPage is showed.");
+    }
+	private void DownloadJavaPage(object sender, RoutedEventArgs e)
+	{
+		SelectDownloadTitle.Text = "Java Environment";
+	}
+	private void DownloadModPage(object sender, RoutedEventArgs e)
+	{
+		SelectDownloadTitle.Text = "Forge/Fabric & Mods";
+	}
+	private void LoginWindow(object sender, RoutedEventArgs e)
     {
         var login_window = new Login
         {

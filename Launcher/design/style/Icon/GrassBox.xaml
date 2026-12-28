@@ -1,0 +1,118 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+	<!--  Working in Progress  -->
+	<LinearGradientBrush x:Key="GrassBoxTopBrush"
+	                     StartPoint="0,0"
+	                     EndPoint="0,1">
+		<GradientStop Color="#8EE8A0"
+		              Offset="0"/>
+		<GradientStop Color="#47AE62"
+		              Offset="1"/>
+	</LinearGradientBrush>
+
+	<LinearGradientBrush x:Key="GrassBoxDirtLeftBrush"
+	                     StartPoint="0,0"
+	                     EndPoint="0,1">
+		<GradientStop Color="#9A6841"
+		              Offset="0"/>
+		<GradientStop Color="#694326"
+		              Offset="1"/>
+	</LinearGradientBrush>
+
+	<LinearGradientBrush x:Key="GrassBoxDirtRightBrush"
+	                     StartPoint="0,0"
+	                     EndPoint="0,1">
+		<GradientStop Color="#6E472A"
+		              Offset="0"/>
+		<GradientStop Color="#49301C"
+		              Offset="1"/>
+	</LinearGradientBrush>
+
+	<LinearGradientBrush x:Key="GrassBoxStripLeftBrush"
+	                     StartPoint="0,0"
+	                     EndPoint="0,1">
+		<GradientStop Color="#63C676"
+		              Offset="0"/>
+		<GradientStop Color="#3D9654"
+		              Offset="1"/>
+	</LinearGradientBrush>
+
+	<LinearGradientBrush x:Key="GrassBoxStripRightBrush"
+	                     StartPoint="0,0"
+	                     EndPoint="0,1">
+		<GradientStop Color="#46A35B"
+		              Offset="0"/>
+		<GradientStop Color="#2E7642"
+		              Offset="1"/>
+	</LinearGradientBrush>
+
+	<RadialGradientBrush x:Key="GrassBoxShadowBrush">
+		<GradientStop Color="#66000000"
+		              Offset="0"/>
+		<GradientStop Color="#00000000"
+		              Offset="1"/>
+	</RadialGradientBrush>
+
+	<DrawingImage x:Key="GrassBoxImage">
+		<DrawingImage.Drawing>
+			<DrawingGroup>
+
+				<GeometryDrawing Brush="Transparent"
+				                 Geometry="M0,0 H240 V220 H0 Z"/>
+
+				<GeometryDrawing Brush="{StaticResource GrassBoxShadowBrush}">
+					<GeometryDrawing.Geometry>
+						<EllipseGeometry Center="120,189"
+						                 RadiusX="100"
+						                 RadiusY="19"/>
+					</GeometryDrawing.Geometry>
+				</GeometryDrawing>
+
+				<GeometryDrawing Brush="{StaticResource GrassBoxDirtLeftBrush}"
+				                 Geometry="M30,70 L120,120 L120,200 L30,150 Z"/>
+
+				<GeometryDrawing Brush="{StaticResource GrassBoxDirtRightBrush}"
+				                 Geometry="M210,70 L120,120 L120,200 L210,150 Z"/>
+
+				<GeometryDrawing Brush="{StaticResource GrassBoxStripLeftBrush}"
+				                 Geometry="M30,70 L120,120 L120,140 L30,90 Z"/>
+
+				<GeometryDrawing Brush="{StaticResource GrassBoxStripRightBrush}"
+				                 Geometry="M210,70 L120,120 L120,140 L210,90 Z"/>
+
+				<GeometryDrawing Brush="{StaticResource GrassBoxTopBrush}"
+				                 Geometry="M120,20 L210,70 L120,120 L30,70 Z"/>
+
+				<GeometryDrawing Brush="{x:Null}"
+				                 Geometry="M30,70 L120,20 L210,70">
+					<GeometryDrawing.Pen>
+						<Pen Brush="#40FFFFFF"
+						     Thickness="1.5"
+						     StartLineCap="Round"
+						     EndLineCap="Round"
+						     LineJoin="Round"/>
+					</GeometryDrawing.Pen>
+				</GeometryDrawing>
+
+				<GeometryDrawing Brush="{x:Null}"
+				                 Geometry="M120,120 L120,200">
+					<GeometryDrawing.Pen>
+						<Pen Brush="#33000000"
+						     Thickness="1.2"/>
+					</GeometryDrawing.Pen>
+				</GeometryDrawing>
+
+				<GeometryDrawing Brush="{x:Null}"
+				                 Geometry="M30,150 L120,200 L210,150">
+					<GeometryDrawing.Pen>
+						<Pen Brush="#33000000"
+						     Thickness="1.2"/>
+					</GeometryDrawing.Pen>
+				</GeometryDrawing>
+
+			</DrawingGroup>
+		</DrawingImage.Drawing>
+	</DrawingImage>
+
+</ResourceDictionary>
