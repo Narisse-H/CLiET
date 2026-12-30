@@ -44,15 +44,18 @@ public partial class MainWindow : Window
     private void DownloadMinecraftPage(object sender, RoutedEventArgs e)
     {
         SelectDownloadTitle.Text = "Minecraft Java Edition";
+        FilterButtons.Visibility = Visibility.Visible;
 		//MessageBox.Show("MinecraftPage is showed.");
     }
 	private void DownloadJavaPage(object sender, RoutedEventArgs e)
 	{
 		SelectDownloadTitle.Text = "Java Environment";
+        FilterButtons.Visibility = Visibility.Collapsed;
 	}
 	private void DownloadModPage(object sender, RoutedEventArgs e)
 	{
 		SelectDownloadTitle.Text = "Forge/Fabric & Mods";
+        FilterButtons.Visibility = Visibility.Collapsed;
 	}
     private void SelectAllVersion(object sender, RoutedEventArgs e)
     {

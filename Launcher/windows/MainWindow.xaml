@@ -15,7 +15,7 @@
 		<shell:WindowChrome CaptionHeight="48"
 		                    ResizeBorderThickness="6"
 		                    GlassFrameThickness="0"
-		                    CornerRadius="17"
+		                    CornerRadius="27"
 		                    UseAeroCaptionButtons="False"/>
 	</shell:WindowChrome.WindowChrome>
 
@@ -237,7 +237,7 @@
 			        Background="#0D141C"
 			        BorderBrush="#22313F"
 			        BorderThickness="1"
-			        CornerRadius="17"
+			        CornerRadius="27"
 			        Padding="20"
 			        Margin="10"
 			        HorizontalAlignment="Center"
@@ -258,38 +258,11 @@
 						<Border Grid.Row="0"
 						        Background="#0A0F15"/>
 
-						<StackPanel Grid.Row="0"
-						            Orientation="Horizontal"
-						            HorizontalAlignment="Left"
-						            VerticalAlignment="Center">
-
-							<TextBlock Text="Download Center"
-							           Foreground="#36D399"
-							           FontSize="20"
-							           Margin="10"
-							           VerticalAlignment="Center"/>
-
-							<Button x:Name="StartDownload"
-							        Style="{StaticResource FunctionsButtonStyle}"
-							        Tag="Function"
-							        VerticalAlignment="Center"
-							        Margin="5,7"
-							        Click="CloseWindow">
-
-								<StackPanel Orientation="Horizontal"
-								            VerticalAlignment="Center">
-
-									<Path Style="{StaticResource FunctionsIconStyle}"
-									      Data="M12 3 V15 M7 10 L12 15 L17 10 M4 20 H20"/>
-
-									<TextBlock Text="Download"
-									           Margin="5"
-									           VerticalAlignment="Center"/>
-
-								</StackPanel>
-							</Button>
-
-						</StackPanel>
+						<TextBlock Text="Download Center"
+						           Foreground="#36D399"
+						           FontSize="20"
+						           Margin="10"
+						           VerticalAlignment="Center"/>
 
 						<Grid x:Name="DownloadDetail"
 						      Grid.Row="1">
@@ -369,8 +342,30 @@
 
 							</StackPanel>
 
+							<Button x:Name="StartDownload"
+							        Style="{StaticResource FunctionsButtonStyle}"
+							        Tag="Function"
+							        VerticalAlignment="Bottom"
+							        Margin="5,7"
+							        Click="CloseWindow">
+
+								<StackPanel Orientation="Horizontal"
+								            VerticalAlignment="Center">
+
+									<Path Style="{StaticResource FunctionsIconStyle}"
+									      Data="M12 3 V15 M7 10 L12 15 L17 10 M4 20 H20"/>
+
+									<TextBlock Text="Start"
+									           Margin="5"
+									           VerticalAlignment="Center"/>
+
+								</StackPanel>
+							</Button>
+
 							<Grid x:Name="SelectDownloadPage"
 							      Grid.Column="1"
+							      Width="470"
+							      Height="270"
 							      Visibility="Visible">
 
 								<Grid.RowDefinitions>
@@ -378,18 +373,24 @@
 									<RowDefinition Height="*"/>
 								</Grid.RowDefinitions>
 
-								<StackPanel Orientation="Horizontal"
-								            VerticalAlignment="Center">
+								<Grid Grid.Row="0">
+
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition Width="Auto"/>
+										<ColumnDefinition Width="*"/>
+									</Grid.ColumnDefinitions>
 
 									<TextBlock x:Name="SelectDownloadTitle"
-									           Grid.Row="0"
+									           Grid.Column="0"
 									           Text="Minecraft Java Edition"
 									           Foreground="#36D399"
 									           FontSize="17"
 									           Margin="10"
+									           HorizontalAlignment="Center"
 									           VerticalAlignment="Center"/>
 
-									<Border Grid.Row="0"
+									<Border x:Name="FilterButtons"
+									        Grid.Column="1"
 									        Background="#0C131B"
 									        BorderBrush="#1A2734"
 									        BorderThickness="1"
@@ -422,7 +423,7 @@
 										</StackPanel>
 									</Border>
 
-								</StackPanel>
+								</Grid>
 
 							</Grid>
 
