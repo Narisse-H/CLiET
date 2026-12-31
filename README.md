@@ -1,5 +1,5 @@
 # Project
-This repository stores the software projects of CLiET, a software development group.
+This repository stores the software projects of CL!ET(CLiET), a software development group.
 
 Update: Dec 31, 2026
 
