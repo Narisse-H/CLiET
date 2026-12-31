@@ -244,8 +244,7 @@
 			        VerticalAlignment="Top"
 			        Visibility="Collapsed">
 
-				<Grid Grid.Column="1"
-				      HorizontalAlignment="Center"
+				<Grid HorizontalAlignment="Center"
 				      VerticalAlignment="Top">
 
 					<Grid x:Name="DownloadFunctionsButton">
@@ -430,6 +429,128 @@
 						</Grid>
 
 					</Grid>
+				</Grid>
+
+			</Border>
+
+			<Border x:Name="OptionsPageDisplay"
+			        Grid.Column="1"
+			        Background="#0D141C"
+			        BorderBrush="#22313F"
+			        BorderThickness="1"
+			        CornerRadius="27"
+			        Padding="20"
+			        Margin="10"
+			        HorizontalAlignment="Center"
+			        VerticalAlignment="Top"
+			        Visibility="Collapsed">
+
+				<Grid Width="550"
+				      Height="300"
+				      HorizontalAlignment="Center"
+				      VerticalAlignment="Top">
+
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="Auto"/>
+						<ColumnDefinition Width="*"/>
+					</Grid.ColumnDefinitions>
+
+					<StackPanel Grid.Column="0"
+					            HorizontalAlignment="Center"
+					            VerticalAlignment="Top">
+
+						<Button x:Name="BasicOptions"
+						        Style="{StaticResource FunctionsButtonStyle}"
+						        Tag="Function"
+						        VerticalAlignment="Bottom"
+						        Click="CloseWindow">
+
+							<StackPanel Orientation="Horizontal"
+							            VerticalAlignment="Center">
+
+								<Path Style="{StaticResource FunctionsIconStyle}"
+								      Data="M4 7 H20 M4 12 H20 M4 17 H20 M8 5 V9 M15 10 V14 M10 15 V19"/>
+
+								<TextBlock Text="Basic"
+								           Margin="5"
+								           VerticalAlignment="Center"/>
+
+							</StackPanel>
+						</Button>
+
+						<Button x:Name="GameOptions"
+						        Style="{StaticResource FunctionsButtonStyle}"
+						        Tag="Function"
+						        VerticalAlignment="Bottom"
+						        Click="CloseWindow">
+
+							<StackPanel Orientation="Horizontal"
+							            VerticalAlignment="Center">
+
+								<Path Style="{StaticResource FunctionsIconStyle}"
+								      Data="M4 7 H20 M4 12 H20 M4 17 H20 M8 5 V9 M15 10 V14 M10 15 V19"/>
+
+								<TextBlock Text="Game"
+								           Margin="5"
+								           VerticalAlignment="Center"/>
+
+							</StackPanel>
+						</Button>
+
+						<Button x:Name="JavaOptions"
+						        Style="{StaticResource FunctionsButtonStyle}"
+						        Tag="Function"
+						        VerticalAlignment="Bottom"
+						        Click="CloseWindow">
+
+							<StackPanel Orientation="Horizontal"
+							            VerticalAlignment="Center">
+
+								<Path Style="{StaticResource FunctionsIconStyle}"
+								      Data="M4 7 H20 M4 12 H20 M4 17 H20 M8 5 V9 M15 10 V14 M10 15 V19"/>
+
+								<TextBlock Text="Java"
+								           Margin="5"
+								           VerticalAlignment="Center"/>
+
+							</StackPanel>
+						</Button>
+
+					</StackPanel>
+
+					<StackPanel Grid.Column="1"
+					            HorizontalAlignment="Left"
+					            VerticalAlignment="Top"
+					            Margin="10">
+
+						<StackPanel Orientation="Horizontal"
+						            HorizontalAlignment="Left"
+						            VerticalAlignment="Top">
+
+							<TextBlock Text="Options Save Path:"
+							           Foreground="#36D399"
+							           VerticalAlignment="Center"/>
+
+							<TextBox x:Name="SettingFilePath"
+							         Width="300"
+							         AcceptsReturn="False"
+							         AcceptsTab="True"
+							         TextWrapping="wrap"
+							         FontFamily="Consolas"
+							         FontSize="14"
+							         Background="#0D141C"
+							         BorderBrush="#22313F"
+							         BorderThickness="1"
+							         VerticalScrollBarVisibility="Auto"
+							         HorizontalScrollBarVisibility="Auto"
+							         SpellCheck.IsEnabled="False"/>
+
+						</StackPanel>
+
+
+
+					</StackPanel>
+
 				</Grid>
 
 			</Border>

@@ -30,17 +30,20 @@ public partial class MainWindow : Window
     {
         HomePageDisplay.Visibility = Visibility.Collapsed;
 		DownloadPageDisplay.Visibility = Visibility.Collapsed;
+        OptionsPageDisplay.Visibility = Visibility.Visible;
 	}
     private void HomeWindow(object sender, RoutedEventArgs e)
     {
         HomePageDisplay.Visibility = Visibility.Visible;
         DownloadPageDisplay.Visibility = Visibility.Collapsed;
-    }
+		OptionsPageDisplay.Visibility = Visibility.Collapsed;
+	}
     private void DownloadWindow(object sender, RoutedEventArgs e)
     {
         HomePageDisplay.Visibility = Visibility.Collapsed;
         DownloadPageDisplay.Visibility = Visibility.Visible;
-    }
+		OptionsPageDisplay.Visibility = Visibility.Collapsed;
+	}
     private void DownloadMinecraftPage(object sender, RoutedEventArgs e)
     {
         SelectDownloadTitle.Text = "Minecraft Java Edition";
