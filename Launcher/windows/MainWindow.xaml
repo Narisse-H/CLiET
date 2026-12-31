@@ -463,6 +463,7 @@
 						        Style="{StaticResource FunctionsButtonStyle}"
 						        Tag="Function"
 						        VerticalAlignment="Bottom"
+						        Margin="5"
 						        Click="CloseWindow">
 
 							<StackPanel Orientation="Horizontal"
@@ -482,6 +483,7 @@
 						        Style="{StaticResource FunctionsButtonStyle}"
 						        Tag="Function"
 						        VerticalAlignment="Bottom"
+						        Margin="5"
 						        Click="CloseWindow">
 
 							<StackPanel Orientation="Horizontal"
@@ -501,6 +503,7 @@
 						        Style="{StaticResource FunctionsButtonStyle}"
 						        Tag="Function"
 						        VerticalAlignment="Bottom"
+						        Margin="5"
 						        Click="CloseWindow">
 
 							<StackPanel Orientation="Horizontal"
@@ -521,17 +524,32 @@
 					<StackPanel Grid.Column="1"
 					            HorizontalAlignment="Left"
 					            VerticalAlignment="Top"
-					            Margin="10">
+					            Margin="5">
+
+						<Button x:Name="UpdateButton"
+						        Style="{StaticResource FunctionsButtonStyle}"
+						        Tag="Function"
+						        Margin="0,2"
+						        HorizontalAlignment="Left"
+						        VerticalAlignment="Center"
+						        Click="CloseWindow">
+
+							<TextBlock Text="Check Update"
+							           VerticalAlignment="Center"/>
+
+						</Button>
 
 						<StackPanel Orientation="Horizontal"
 						            HorizontalAlignment="Left"
-						            VerticalAlignment="Top">
+						            VerticalAlignment="Top"
+						            Margin="2">
 
 							<TextBlock Text="Options Save Path:"
 							           Foreground="#36D399"
 							           VerticalAlignment="Center"/>
 
 							<TextBox x:Name="SettingFilePath"
+							         Margin="5,0"
 							         Width="300"
 							         AcceptsReturn="False"
 							         AcceptsTab="True"

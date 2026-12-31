@@ -12,6 +12,7 @@
 				<ResourceDictionary Source="/design/style/Button/FunctionsButton.xaml"/>
 				<ResourceDictionary Source="/design/style/Icon/GrassBox.xaml"/>
 				<ResourceDictionary Source="/design/style/Button/RadioButton.xaml"/>
+				<ResourceDictionary Source="/design/style/Window/ColorDesign.xaml"/>
 
 			</ResourceDictionary.MergedDictionaries>
 		</ResourceDictionary>
