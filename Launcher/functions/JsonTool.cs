@@ -28,7 +28,7 @@ public static class JsonTool
 			JsonSerializer.Serialize(data_tires, Options));
 	}
 
-	public static Setting_File? LoadOptions()
+	public static T? LoadOptions<T>() where T : class
 	{
 		var path = GetPath();
 
@@ -39,8 +39,9 @@ public static class JsonTool
 
 		try
 		{
-			return JsonSerializer.Deserialize<Setting_File>(
-				File.ReadAllText(path));
+			return JsonSerializer.Deserialize<T>(
+				File.ReadAllText(path),
+				Options);
 		}
 		catch (JsonException)
 		{
