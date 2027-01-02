@@ -9,7 +9,6 @@ public sealed class OptionsJson
 
 public sealed class Basic_Setting
 {
-	public string OptionsPath { get; set; } = string.Empty;
 	public bool LauncherVisible { get; set; } = false;
 	public bool VersionIsolation { get; set; } = false;
 }

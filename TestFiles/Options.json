@@ -1,0 +1,13 @@
+{
+  "BasicPage": {
+    "LauncherVisible": false,
+    "VersionIsolation": false
+  },
+  "GamePage": {
+    "GameDirectory": "",
+    "MemoryMb": 4096
+  },
+  "JavaPage": {
+    "JavaPath": ""
+  }
+}

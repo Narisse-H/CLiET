@@ -23,10 +23,13 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        options = OptionsTool.Load();
+        init_json = OptionsTool.LoadInit();
+        options_json = OptionsTool.LoadOptions(init_json.OptionsPath);
     }
 
-    private OptionsJson options = new();
+    //OptionsPage
+    private InitJson init_json = new();
+    private OptionsJson options_json = new();
 
     private void CloseWindow(object sender, RoutedEventArgs e)
     {
@@ -55,7 +58,6 @@ public partial class MainWindow : Window
     {
         SelectDownloadTitle.Text = "Minecraft Java Edition";
         FilterButtons.Visibility = Visibility.Visible;
-		//MessageBox.Show("MinecraftPage is showed.");
     }
 	private void DownloadJavaPage(object sender, RoutedEventArgs e)
 	{
@@ -79,15 +81,51 @@ public partial class MainWindow : Window
 	{
 		//
 	}
-    private void SettingFilePath_Input(object sender, KeyEventArgs e)
+
+    private void BasicOptionsPage(object sender, RoutedEventArgs e)
+    {
+        if (BasicOptionsDisplay.Visibility == Visibility.Collapsed)
+        {
+            OptionsTool.SaveOptions(init_json, options_json);
+            BasicOptionsDisplay.Visibility = Visibility.Visible;
+            GameOptionsDisplay.Visibility = Visibility.Collapsed;
+            JavaOptionsDisplay.Visibility = Visibility.Collapsed;
+        }
+    }
+	private void GameOptionsPage(object sender, RoutedEventArgs e)
+	{
+		if (GameOptionsDisplay.Visibility == Visibility.Collapsed)
+		{
+			OptionsTool.SaveOptions(init_json, options_json);
+			BasicOptionsDisplay.Visibility = Visibility.Collapsed;
+			GameOptionsDisplay.Visibility = Visibility.Visible;
+			JavaOptionsDisplay.Visibility = Visibility.Collapsed;
+		}
+	}
+	private void JavaOptionsPage(object sender, RoutedEventArgs e)
+	{
+		if (JavaOptionsDisplay.Visibility == Visibility.Collapsed)
+		{
+			OptionsTool.SaveOptions(init_json, options_json);
+			BasicOptionsDisplay.Visibility = Visibility.Collapsed;
+			GameOptionsDisplay.Visibility = Visibility.Collapsed;
+			JavaOptionsDisplay.Visibility = Visibility.Visible;
+		}
+	}
+	private void SettingFilePath_Input(object sender, KeyEventArgs e)
     {
         if (e.Key == Key.Enter)
         {
-            options.BasicPage.OptionsPath = SettingFilePath.Text;
-            OptionsTool.Save(options);
-            MessageBox.Show("Options is saved.");
+            init_json.OptionsPath = SettingFilePath.Text;
+            OptionsTool.SaveInitJson(init_json);
+            options_json = OptionsTool.LoadOptions(init_json.OptionsPath);
         }
     }
+    private void JavaFilePath_Input(object sender, KeyEventArgs e)
+    {
+		MessageBox.Show("Debug: Options is saved.");
+	}
+
 	private void LoginWindow(object sender, RoutedEventArgs e)
     {
         var login_window = new Login

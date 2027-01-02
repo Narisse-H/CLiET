@@ -7,23 +7,34 @@ namespace Launcher.functions;
 
 public static class OptionsTool
 {
-	public static OptionsJson Load()
+	public static InitJson LoadInit()
 	{
-		var options = JsonTool.LoadOptions<OptionsJson>() ?? new OptionsJson();
-		ApplyDefaults(options);
+		var init_json = JsonTool.Load<InitJson>(JsonTool.GetPath()) ?? new InitJson();
+		ApplyDefaults(init_json);
+		return init_json;
+	}
+
+	public static OptionsJson LoadOptions(string path)
+	{
+		var options = JsonTool.Load<OptionsJson>(JsonTool.GetPath(path)) ?? new OptionsJson();
 		return options;
 	}
 
-	public static void Save(OptionsJson options)
+	public static void SaveOptions(InitJson init_options, OptionsJson options)
 	{
-		JsonTool.SaveOptions(options);
+		JsonTool.SaveOptions(options, JsonTool.GetPath(init_options.OptionsPath));
 	}
 
-	private static void ApplyDefaults(OptionsJson options)
+	public static void SaveInitJson(InitJson init_options)
 	{
-		if (string.IsNullOrWhiteSpace(options.BasicPage.OptionsPath))
+		JsonTool.SaveOptions(init_options, JsonTool.GetPath());
+	}
+
+	private static void ApplyDefaults(InitJson options)
+	{
+		if (string.IsNullOrWhiteSpace(options.OptionsPath))
 		{
-			options.BasicPage.OptionsPath = JsonTool.GetPath();
+			options.OptionsPath = JsonTool.GetPath();
 		}
 	}
 }

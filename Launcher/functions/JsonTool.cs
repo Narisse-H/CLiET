@@ -2,6 +2,7 @@
 using System.IO;
 using System.Text.Json;
 
+//namespace: need to change if the projects changed.
 namespace Launcher.functions;
 
 public static class JsonTool
@@ -19,16 +20,21 @@ public static class JsonTool
 		return Path.Combine(dir, "Options.json");
 	}
 
-	public static void SaveOptions<T>(T data_tires)
+	public static string GetPath(string path)
 	{
-		File.WriteAllText(
-			GetPath(),
-			JsonSerializer.Serialize(data_tires, Options));
+		return Path.Combine(path, "Options.json");
 	}
 
-	public static T? LoadOptions<T>() where T : class
+	public static void SaveOptions<T>(T data_tires, string path)
 	{
-		var path = GetPath();
+		File.WriteAllText(
+		path,
+		JsonSerializer.Serialize(data_tires, Options));
+	}
+
+	public static T? Load<T>(string load_path) where T : class
+	{
+		var path = GetPath(load_path);
 
 		if (!File.Exists(path))
 		{

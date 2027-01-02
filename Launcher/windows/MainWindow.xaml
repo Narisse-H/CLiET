@@ -464,7 +464,7 @@
 						        Tag="Function"
 						        VerticalAlignment="Bottom"
 						        Margin="5"
-						        Click="CloseWindow">
+						        Click="BasicOptionsPage">
 
 							<StackPanel Orientation="Horizontal"
 							            VerticalAlignment="Center">
@@ -484,7 +484,7 @@
 						        Tag="Function"
 						        VerticalAlignment="Bottom"
 						        Margin="5"
-						        Click="CloseWindow">
+						        Click="GameOptionsPage">
 
 							<StackPanel Orientation="Horizontal"
 							            VerticalAlignment="Center">
@@ -504,7 +504,7 @@
 						        Tag="Function"
 						        VerticalAlignment="Bottom"
 						        Margin="5"
-						        Click="CloseWindow">
+						        Click="JavaOptionsPage">
 
 							<StackPanel Orientation="Horizontal"
 							            VerticalAlignment="Center">
@@ -568,6 +568,54 @@
 							         SpellCheck.IsEnabled="False"/>
 
 						</StackPanel>
+
+					</StackPanel>
+
+					<StackPanel x:Name="GameOptionsDisplay"
+					            Grid.Column="1"
+					            HorizontalAlignment="Left"
+					            VerticalAlignment="Top"
+					            Margin="5"
+					            Visibility="Collapsed">
+
+						<Button x:Name="LauncherVisiablity"
+						        Style="{StaticResource FunctionsButtonStyle}"
+						        Tag="Function"
+						        Margin="0,2"
+						        HorizontalAlignment="Left"
+						        VerticalAlignment="Center"
+						        Click="CloseWindow">
+
+							<TextBlock Text="Launcher Visiable"
+							           VerticalAlignment="Center"/>
+
+						</Button>
+
+					</StackPanel>
+
+					<StackPanel x:Name="JavaOptionsDisplay"
+					            Grid.Column="1"
+					            HorizontalAlignment="Left"
+					            VerticalAlignment="Top"
+					            Margin="5"
+					            Visibility="Collapsed">
+
+						<TextBox x:Name="JavaPath"
+						         Margin="5,0"
+						         Width="300"
+						         Foreground="#A5B4C2"
+						         AcceptsReturn="False"
+						         AcceptsTab="False"
+						         KeyDown="JavaFilePath_Input"
+						         TextWrapping="wrap"
+						         FontFamily="Consolas"
+						         FontSize="14"
+						         Background="#0D141C"
+						         BorderBrush="#22313F"
+						         BorderThickness="1"
+						         VerticalScrollBarVisibility="Auto"
+						         HorizontalScrollBarVisibility="Auto"
+						         SpellCheck.IsEnabled="False"/>
 
 					</StackPanel>
 
