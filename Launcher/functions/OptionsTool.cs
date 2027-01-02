@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Text;
+
 using Launcher.functions.tires;
 
 namespace Launcher.functions;
@@ -22,6 +24,11 @@ public static class OptionsTool
 
 	public static void SaveOptions(InitJson init_options, OptionsJson options)
 	{
+		var directory = Path.GetDirectoryName(JsonTool.GetPath(init_options.OptionsPath));
+		if (!string.IsNullOrEmpty(directory))
+		{
+			Directory.CreateDirectory(directory);
+		}
 		JsonTool.SaveOptions(options, JsonTool.GetPath(init_options.OptionsPath));
 	}
 
@@ -34,7 +41,14 @@ public static class OptionsTool
 	{
 		if (string.IsNullOrWhiteSpace(options.OptionsPath))
 		{
-			options.OptionsPath = JsonTool.GetPath();
+			options.OptionsPath = GetConfigDirectory();
 		}
+	}
+
+	private static string GetConfigDirectory()
+	{
+		var dir = Path.Combine(AppContext.BaseDirectory, "options");
+		Directory.CreateDirectory(dir);
+		return dir;
 	}
 }

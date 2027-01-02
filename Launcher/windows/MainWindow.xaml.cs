@@ -25,6 +25,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         init_json = OptionsTool.LoadInit();
         options_json = OptionsTool.LoadOptions(init_json.OptionsPath);
+        SettingFilePath.Text = init_json.OptionsPath;
     }
 
     //OptionsPage
