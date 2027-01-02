@@ -13,18 +13,6 @@ public static class JsonTool
 		PropertyNameCaseInsensitive = false,
 	};
 
-	//GetPath: return file path
-	public static string GetPath()
-	{
-		var dir = Path.Combine(AppContext.BaseDirectory, "config");
-		Directory.CreateDirectory(dir);
-		return Path.Combine(dir, "Options.json");
-	}
-	public static string GetPath(string path)
-	{
-		return Path.Combine(path, "Options.json");
-	}
-
 	//JSON Functions: input file path
 	public static void SaveOptions<T>(T data_tires, string file_path)
 	{

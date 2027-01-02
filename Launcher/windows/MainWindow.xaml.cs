@@ -29,12 +29,14 @@ public partial class MainWindow : Window
     }
 
     //OptionsPage
+    private bool options_changed = false;
     private InitJson init_json = new();
     private OptionsJson options_json = new();
 
     private void CloseWindow(object sender, RoutedEventArgs e)
     {
-        Close();
+		SaveOptionsFile();
+		Close();
     }
 
     private void OptionsWindow(object sender, RoutedEventArgs e)
@@ -45,13 +47,15 @@ public partial class MainWindow : Window
 	}
     private void HomeWindow(object sender, RoutedEventArgs e)
     {
-        HomePageDisplay.Visibility = Visibility.Visible;
+		SaveOptionsFile();
+		HomePageDisplay.Visibility = Visibility.Visible;
         DownloadPageDisplay.Visibility = Visibility.Collapsed;
 		OptionsPageDisplay.Visibility = Visibility.Collapsed;
 	}
     private void DownloadWindow(object sender, RoutedEventArgs e)
     {
-        HomePageDisplay.Visibility = Visibility.Collapsed;
+		SaveOptionsFile();
+		HomePageDisplay.Visibility = Visibility.Collapsed;
         DownloadPageDisplay.Visibility = Visibility.Visible;
 		OptionsPageDisplay.Visibility = Visibility.Collapsed;
 	}
@@ -87,8 +91,9 @@ public partial class MainWindow : Window
     {
         if (BasicOptionsDisplay.Visibility == Visibility.Collapsed)
         {
-            OptionsTool.SaveOptions(init_json, options_json);
-            BasicOptionsDisplay.Visibility = Visibility.Visible;
+            SaveOptionsFile();
+
+			BasicOptionsDisplay.Visibility = Visibility.Visible;
             GameOptionsDisplay.Visibility = Visibility.Collapsed;
             JavaOptionsDisplay.Visibility = Visibility.Collapsed;
         }
@@ -97,7 +102,7 @@ public partial class MainWindow : Window
 	{
 		if (GameOptionsDisplay.Visibility == Visibility.Collapsed)
 		{
-			OptionsTool.SaveOptions(init_json, options_json);
+            SaveOptionsFile();
 			BasicOptionsDisplay.Visibility = Visibility.Collapsed;
 			GameOptionsDisplay.Visibility = Visibility.Visible;
 			JavaOptionsDisplay.Visibility = Visibility.Collapsed;
@@ -107,7 +112,7 @@ public partial class MainWindow : Window
 	{
 		if (JavaOptionsDisplay.Visibility == Visibility.Collapsed)
 		{
-			OptionsTool.SaveOptions(init_json, options_json);
+            SaveOptionsFile();
 			BasicOptionsDisplay.Visibility = Visibility.Collapsed;
 			GameOptionsDisplay.Visibility = Visibility.Collapsed;
 			JavaOptionsDisplay.Visibility = Visibility.Visible;
@@ -120,8 +125,17 @@ public partial class MainWindow : Window
             init_json.OptionsPath = SettingFilePath.Text;
             OptionsTool.SaveInitJson(init_json);
             options_json = OptionsTool.LoadOptions(init_json.OptionsPath);
+            options_changed = true;
         }
     }
+    private void SaveOptionsFile()
+    {
+		if (options_changed)
+		{
+			OptionsTool.SaveOptions(init_json, options_json);
+            options_changed = false;
+		}
+	}
     private void JavaFilePath_Input(object sender, KeyEventArgs e)
     {
 		MessageBox.Show("Debug: Options is saved.");
