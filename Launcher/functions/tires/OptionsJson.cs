@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Launcher.functions.tires;
+﻿namespace Launcher.functions.tires;
 
 public sealed class OptionsJson
 {

@@ -9,6 +9,10 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
+using Launcher.functions.tires;
+using Launcher.functions;
+using System.Xml.Linq;
+
 namespace Launcher;
 
 /// <summary>
@@ -19,7 +23,10 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        options = OptionsTool.Load();
     }
+
+    private OptionsJson options = new();
 
     private void CloseWindow(object sender, RoutedEventArgs e)
     {
@@ -72,6 +79,15 @@ public partial class MainWindow : Window
 	{
 		//
 	}
+    private void SettingFilePath_Input(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter)
+        {
+            options.BasicPage.OptionsPath = SettingFilePath.Text;
+            OptionsTool.Save(options);
+            MessageBox.Show("Options is saved.");
+        }
+    }
 	private void LoginWindow(object sender, RoutedEventArgs e)
     {
         var login_window = new Login

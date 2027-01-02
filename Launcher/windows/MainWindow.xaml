@@ -11,10 +11,6 @@
         MinHeight="400"
         WindowStartupLocation="CenterScreen">
 
-	<!--
-		CLiET
-	-->
-
 	<shell:WindowChrome.WindowChrome>
 		<shell:WindowChrome CaptionHeight="48"
 		                    ResizeBorderThickness="6"
@@ -525,10 +521,12 @@
 
 					</StackPanel>
 
-					<StackPanel Grid.Column="1"
+					<StackPanel x:Name="BasicOptionsDisplay"
+					            Grid.Column="1"
 					            HorizontalAlignment="Left"
 					            VerticalAlignment="Top"
-					            Margin="5">
+					            Margin="5"
+					            Visibility="Visible">
 
 						<Button x:Name="UpdateButton"
 						        Style="{StaticResource FunctionsButtonStyle}"
@@ -555,8 +553,10 @@
 							<TextBox x:Name="SettingFilePath"
 							         Margin="5,0"
 							         Width="300"
+							         Foreground="#A5B4C2"
 							         AcceptsReturn="False"
-							         AcceptsTab="True"
+							         AcceptsTab="False"
+							         KeyDown="SettingFilePath_Input"
 							         TextWrapping="wrap"
 							         FontFamily="Consolas"
 							         FontSize="14"
